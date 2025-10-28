@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Assignments</title>
+<style>
+body { font-family: Arial; background: #f0f2f5; padding: 20px; }
+h1 { text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; }
+.block { background: #FFD700; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; cursor: pointer; }
+.block:hover { background: #FFC300; }
+.folder-link, .file-link { display: block; padding: 8px; margin: 3px 0; background: #fff8dc; border-radius: 5px; cursor: pointer; text-decoration: none; color: black; }
+.folder-link:hover, .file-link:hover { background: #ffe680; }
+.back-link { font-style: italic; color: #555; cursor: pointer; margin-bottom: 5px; }
+</style>
+</head>
+<body>
+<h1>My Assignments</h1>
+
+<div class="grid">
+    <div class="block" onclick="openAssignment('0')">0 - Intro Quiz</div>
+    <div class="block" onclick="openAssignment('0.1')">0.1 - Group Assignment 1</div>
+    <div class="block" onclick="openAssignment('0.2')">0.2 - Group Assignment 2</div>
+    <div class="block" onclick="openAssignment('0.3')">0.3 - Group Assignment 3</div>
+    <div class="block" onclick="openAssignment('1')">1 - GNU OS setup</div>
+    <div class="block" onclick="openAssignment('2')">2 - Systems Engineering Essay</div>
+    <div class="block" onclick="openAssignment('3')">3 - Computer Architecture Essay</div>
+    <div class="block" onclick="openAssignment('4')">4 - OS Architecture Essay</div>
+    <div class="block" onclick="openAssignment('5')">5 - Industry Matrix</div>
+    <div class="block" onclick="openAssignment('6')">6 - Programming - RozettaCode</div>
+    <div class="block" onclick="openAssignment('7')">7 - Assignments Summary</div>
+    <div class="block" onclick="openAssignment('8')">8 - Demoscenes</div>
+    <div class="block" onclick="openAssignment('9')">9 - Midterm</div>
+    <div class="block" onclick="openAssignment('10')">10 - Diaspora Account</div>
+    <div class="block" onclick="openAssignment('11')">11 - SSH Access</div>
+    <div class="block" onclick="openAssignment('12')">12 - Email Account</div>
+    <div class="block" onclick="openAssignment('13')">13 - Personal WebPage</div>
+</div>
+
+<div id="container" style="margin-top:20px;"></div>
+
+<script>
+// Assignments structure
+const assignments = {
+  "0": [], "0.1": [], "0.2": [], "0.3": [], "1": [], "2": [], "3": [], "4": [], "5": [],
+  "6": {
+    "cpp": ["cpp.cpp"],
+    "python": ["python.py"],
+    "js": ["js.js"],
+    "lua": ["lua.lua"],
+    "tcl": ["tcl.tcl"]
+  },
+  "7": [], "8": [], "9": [], "10": [], "11": [], "12": [], "13": []
+};
+
+let currentBlock = null;
+let currentFolder = null;
+
+// Open a block
+function openAssignment(block) {
+  currentBlock = block;
+  currentFolder = null;
+  const container = document.getElementById('container');
+  container.innerHTML = '';
+  const content = assignments[block];
+
+  if(Array.isArray(content) && content.length === 0){
+    container.innerHTML = "<div class='file-link'>No files yet for this assignment.</div>";
+    return;
+  }
+
+  if(typeof content === 'object'){
+    for(let folder in content){
+      let folderDiv = document.createElement('div');
+      folderDiv.className = 'folder-link';
+      folderDiv.textContent = folder;
+      folderDiv.onclick = ()=>openFolder(block, folder);
+      container.appendChild(folderDiv);
+    }
+  }
+}
+
+// Open a folder
+function openFolder(block, folder){
+  currentFolder = folder;
+  const container = document.getElementById('container');
+  container.innerHTML = '';
+
+  // Back link
+  let back = document.createElement('div');
+  back.className = 'back-link';
+  back.textContent = '← Back to block';
+  back.onclick = ()=>openAssignment(block);
+  container.appendChild(back);
+
+  // List files
+  assignments[block][folder].forEach(file=>{
+    let fileDiv = document.createElement('a');
+    fileDiv.className = 'file-link';
+    fileDiv.textContent = file;
+    fileDiv.href = `6/prog_languages/${folder}/${file}`;
+    fileDiv.target = '_blank'; // open in new tab
+    container.appendChild(fileDiv);
+  });
+}
+</script>
+</body>
+</html>
+
